@@ -22,6 +22,7 @@ A plugin writes through Scribe and does not know what is on the other end. A log
 | `LoggerRegistry` | Where a logging plugin attaches, and where everything else asks for a channel. |
 | `HasLogger` | Trait. `self::logError()` and the rest, for any class. |
 | `ErrorLogLogger` | The logger when none is attached. |
+| `CallbackProvider` | *From 1.1.* A logger made from one function, which is given every line. |
 
 ## Logging from a plugin
 
@@ -56,6 +57,16 @@ Implement `LoggerProvider` and `Logger`, and attach the provider while the plugi
 
 ```php
 \Scribe\LoggerRegistry::bind(new MyLoggerProvider());
+```
+
+For something that only needs the lines, such as a plugin's specs, one function will do:
+
+```php
+\Scribe\LoggerRegistry::bind(new \Scribe\CallbackProvider(
+    static function (string $channel, string $level, string $message, array $context): void {
+        // ...
+    }
+));
 ```
 
 `Logger` methods must not throw. Sentinel attaches with `bindDefault()` instead, so a logger attached with `bind()` is used in its place even when both plugins are active, whichever loads first.
