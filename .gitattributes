@@ -1,0 +1,15 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# What a consumer's `composer install` downloads is GitHub's archive of a tag,
+# which honours export-ignore. Every plugin that logs ships vendor/ inside its
+# zip, so anything not excluded here ends up on a web server. Only src/,
+# composer.json, LICENSE and README.md need to travel.
+/.github            export-ignore
+/tests              export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/.phpcs.xml.dist    export-ignore
+/phpstan.neon.dist  export-ignore
+/phpunit.xml        export-ignore
+/composer.lock      export-ignore

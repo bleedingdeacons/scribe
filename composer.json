@@ -1,0 +1,53 @@
+{
+    "name": "bleedingdeacons/scribe",
+    "description": "The logging contract for the Bleeding Deacons suite: the Logger and LoggerProvider interfaces, the registry a logging plugin attaches to, the HasLogger trait every plugin logs through, and a PHP error log fallback. A Composer library, not a WordPress plugin.",
+    "type": "library",
+    "license": "MIT (Modified)",
+    "authors": [
+        {
+            "name": "The Bleeding Deacons"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.6"
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.2",
+        "phpstan/phpstan": "^2.3",
+        "phpunit/phpunit": "^13.0",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Scribe\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Scribe\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:unit": "pest --testsuite=Unit",
+        "test:coverage": "pest --coverage-html ./tests/coverage",
+        "phpcs": "phpcs --standard=.phpcs.xml.dist",
+        "phpcs:fix": "phpcbf --standard=.phpcs.xml.dist",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "stan": "@phpstan",
+        "analyse": "@phpstan",
+        "check": [
+            "@phpcs",
+            "@stan",
+            "@test"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

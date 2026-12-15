@@ -1,0 +1,18 @@
+# Committed PHPStan config.
+#
+# phpstan.neon (no .dist) is gitignored and, if present, overrides this
+# file entirely — keep personal tweaks there. This .dist is what CI uses.
+#
+# No WordPress extension: Scribe is plain PHP, and a WordPress function called
+# from src/ should be reported as unknown.
+
+parameters:
+    level: 8
+    phpVersion:
+        min: 80600
+        max: 80600
+    paths:
+        - src
+        # Holds classes that use HasLogger. PHPStan analyses a trait only where
+        # it is used, and nothing in src/ uses it.
+        - tests/Support
