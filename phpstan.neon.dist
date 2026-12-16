@@ -9,7 +9,7 @@
 parameters:
     level: 8
     phpVersion:
-        min: 80600
+        min: 80500
         max: 80600
     paths:
         - src
