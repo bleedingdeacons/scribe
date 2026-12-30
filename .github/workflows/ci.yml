@@ -19,6 +19,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Reading the code is all these jobs need.
+permissions:
+  contents: read
+
 jobs:
   ci:
     name: PHP ${{ matrix.php }}
